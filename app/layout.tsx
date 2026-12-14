@@ -1,5 +1,8 @@
 import './globals.css';
 import './motion.css';
+import '@/components/zio/fonts.css';
+import '@/components/zio/approved.css';
+import '@/components/zio/integration.css';
 import type { Metadata } from 'next';
 
 export const dynamic = 'force-dynamic';
