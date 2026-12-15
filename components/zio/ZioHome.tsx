@@ -108,6 +108,8 @@ export default function ZioHome({ available = false }: { available?: boolean }) 
   const cityInput = useRef<HTMLInputElement>(null);
   const ideaInput = useRef<HTMLTextAreaElement>(null);
   const current = formats[format];
+  const legalTarget = available ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+  const legalWindowHint = available ? <span className="sr-only"> (nouvel onglet)</span> : null;
 
   useEffect(() => { if (prepared) output.current?.focus(); }, [prepared]);
   function choose(value: Format) { setFormat(value); setPrepared(false); setCopyStatus(''); }
@@ -178,7 +180,7 @@ export default function ZioHome({ available = false }: { available?: boolean }) 
         <div><p>{zioCopy.outro.body}</p><p className="preparation-notice">{zioCopy.outro.status}</p><button className="solid" onClick={openProject}>{zioCopy.outro.cta}</button><noscript><p>Activez JavaScript pour préparer votre texte ici. Aucun dossier n’est envoyé depuis ce site.</p></noscript></div>
       </section>}
     </main>
-    <footer className="zio-footer"><div className="shell"><img src="/zio/zio-logo.svg" alt="Pizza Zio" width="116" height="83" /><p><CopyMarkup html={zioCopy.footerHtml} /></p><div className="footer-line"><span>Franchise Pizza Zio · {franchiseData.recruitingArea}</span><nav aria-label="Liens utiles"><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Données personnelles</a><a href="#haut">Retour en haut</a></nav><span>Photos et vidéo · Pizza Zio / Mundo Studio</span></div></div></footer>
+    <footer className="zio-footer"><div className="shell"><img src="/zio/zio-logo.svg" alt="Pizza Zio" width="116" height="83" /><p><CopyMarkup html={zioCopy.footerHtml} /></p><div className="footer-line"><span>Franchise Pizza Zio · {franchiseData.recruitingArea}</span><nav aria-label="Liens utiles"><a href="/mentions-legales" {...legalTarget}>Mentions légales{legalWindowHint}</a><a href="/confidentialite" {...legalTarget}>Données personnelles{legalWindowHint}</a><a href="#haut">Retour en haut</a></nav><span>Photos et vidéo · Pizza Zio / Mundo Studio</span></div></div></footer>
     {!available && <dialog ref={dialog} id="candidate" aria-labelledby="candidate-title" aria-describedby="preparation-status" onClick={event => {
       if (event.target !== dialog.current) return;
       const r = dialog.current.getBoundingClientRect();

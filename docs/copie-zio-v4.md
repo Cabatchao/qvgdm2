@@ -110,3 +110,18 @@ Un espace explicite sépare désormais le numéro et la ville dans le DOM,
 sans modifier leurs coordonnées visuelles. Leur séquence correspond ainsi
 au début du nom accessible. Le contrôle axe reste inchangé pour vérifier
 cette dernière correction.
+
+Le run suivant a validé les 24 contrôles E2E, puis le harness d’intégration
+s’est arrêté sur son garde-fou de structure : il cherchait une ancienne
+déclaration de la page. Il exige désormais une occurrence unique du rendu
+`<ZioHome available={isLeadIntakeReady()} />` avant de l’activer uniquement
+dans la copie temporaire de test. La page réelle, la configuration de
+lancement et l’API de production restent inchangées.
+
+La lecture des scénarios a également permis de rétablir les liens légaux
+du pied de page en nouvel onglet lorsque la collecte sera ouverte, avec
+`noopener noreferrer` et une indication accessible. Cela préserve le
+formulaire en cours pendant la consultation légale. L’état fermé conserve
+sa navigation habituelle. Le scénario de préservation du dossier reste
+intact, comme les assertions de réception durable, d’idempotence et de
+limitation Redis. L’audit npm local a retourné zéro vulnérabilité connue.
