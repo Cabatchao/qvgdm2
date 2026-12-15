@@ -33,14 +33,15 @@ export default function Network({ copy }: { copy?: ZioCopy['network'] }) {
               const x = (restaurant.coordinates[0] - 2.93) / 0.28 * 600;
               const y = (50.702 - restaurant.coordinates[1]) / 0.212 * 720;
               const [labelX, labelY, anchor] = restaurant.mapLabel;
+              const mapCity = restaurant.id === 'saint-andre' ? 'Saint-André' : restaurant.city;
               return (
                 <a key={restaurant.id} href={`#restaurant-${restaurant.id}`}
-                  aria-label={`${index + 1}. Pizza Zio ${restaurant.city}, voir l’adresse`}
+                  aria-label={`${index + 1}. ${mapCity} — Pizza Zio, voir l’adresse`}
                   className="network-pin">
                   <circle cx={x} cy={y} r="28" className="pin-hit" />
                   <circle cx={x} cy={y} r="20" className="pin-dot" />
                   <text x={x} y={y} dy=".35em" textAnchor="middle" className="pin-number">{index + 1}</text>
-                  <text x={x + labelX} y={y + labelY} textAnchor={anchor} className="pin-label" aria-hidden="true">{restaurant.id === 'saint-andre' ? 'Saint-André' : restaurant.city}</text>
+                  <text x={x + labelX} y={y + labelY} textAnchor={anchor} className="pin-label" aria-hidden="true">{mapCity}</text>
                 </a>
               );
             })}

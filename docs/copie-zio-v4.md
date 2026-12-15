@@ -75,3 +75,30 @@ préparation personnelle. Aucun dossier n’est transmis à Pizza Zio.
 
 Les pages légales et les médias de l’aperçu existant sont conservés.
 Cette livraison ne mesure aucun taux de conversion et n’ouvre pas la collecte.
+
+## Corrections issues du contrôle continu
+
+Le premier passage du workflow existant a validé `npm run check`, puis
+signalé six scénarios E2E en échec sur ordinateur et mobile. Plusieurs
+attentes décrivaient encore l’ancienne présentation (sélecteurs, polices,
+répertoire de photos, animations et absence de préparation personnelle).
+Leurs assertions sont adaptées au parcours approuvé, sans supprimer les
+contrôles des pages légales, de la CSP, du refus de l’API fermée, de
+l’accessibilité ou du débordement horizontal.
+
+Le contrôle axe a également relevé des contrastes insuffisants dans la
+section des formats et un décalage entre le libellé visible des repères de
+la carte et leur nom accessible. Ces défauts sont corrigés à la source :
+teinte de texte plus sombre dans cette seule section, et nom de lien
+commençant par le numéro et la ville effectivement affichés. Les règles
+du contrôle axe restent inchangées. Le résultat terminal du nouveau
+workflow est à consulter dans la PR6 ; le premier échec est conservé
+comme preuve de la correction et ne vaut pas validation.
+
+Le correctif emploie les teintes déjà présentes dans la direction :
+`#535d46` pour les textes secondaires des formats (5,6758:1 sur `#e8e9df`)
+et `#252a23` pour la question (11,9601:1). Leur application a été relue dans
+le navigateur, avec les huit nouveaux noms de lien de la carte. Les
+12 scénarios E2E sont conservés et s’exécutent sur deux profils ; le test
+vidéo porte désormais sur le film réellement utilisé et n’est plus ignoré.
+Le lint et les types ont été revalidés après adaptation des scénarios.
