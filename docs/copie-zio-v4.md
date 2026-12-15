@@ -1,0 +1,77 @@
+# Pizza Zio — intégration de la copie V4
+
+## Référence et périmètre
+
+La rédaction V4 du 14 décembre 2026 provient du bloc `zio` de
+`copywriting-v4.json`, retenu dans la proposition privée AWP / Pizza Zio.
+`data/zioCopy.ts` conserve ce bloc à l’identique, avec des types TypeScript
+inférés et des valeurs en lecture seule. Les microtextes complémentaires
+(navigation, légendes, champs, brouillon et actions) proviennent des modules
+approuvés du dossier `source/zio-copywriting` de cette même proposition.
+
+Cette intégration part de la branche `codex/pizza-zio-recette-lancement`,
+commit `ef0b4fd2e6883c88514b35efa7edbebc555101d2`. Elle conserve la direction
+visuelle ivoire / olive, les photos, les logos, la vidéo, la carte et les deux
+formats. Le titre et la description de Next.js, d’Open Graph et de l’export
+statique utilisent désormais la même copie centrale.
+
+Les textes V4 des conditions, du réseau et de la FAQ sont passés explicitement
+aux composants depuis le parcours fermé de `ZioHome`. La FAQ de collecte
+ouverte et les données commerciales de `data/franchiseData.ts` restent
+inchangées. Aucun réglage d’ouverture ou d’indexation n’est modifié ici.
+
+## Point fiscal conservé comme incertain
+
+Le montant du droit d’entrée reste **30 000 €**. Le fichier
+`data/franchiseData.ts` porte `entryFeeTax: 'TTC'`, avec une note de validation
+du 7 novembre 2026. La [page officielle de franchise Pizza Zio](https://pizza-zio.fr/devenir-franchise/)
+indique **HT** pour le droit d’entrée. Ces deux sources se contredisent.
+
+La copie V4 approuvée affiche donc **« HT ou TTC à confirmer »** à côté du
+montant dans l’aperçu fermé, et rappelle ce point sous les conditions. La
+donnée brute n’est ni remplacée ni recalculée. La qualification fiscale reste
+à confirmer par l’équipe Pizza Zio ; cette intégration ne tranche pas.
+
+La redevance de **5 % du chiffre d’affaires mensuel HT** et la durée de
+contrat de **10 ans** proviennent toujours de `data/franchiseData.ts`.
+Le droit d’entrée reste distinct de l’investissement total. Aucun apport,
+budget total, résultat d’exploitation ni délai d’ouverture n’est ajouté.
+
+## Préparation personnelle et export fermé
+
+L’export `scripts/export-direction.tsx` conserve `available=false` à la fois
+au rendu et à l’hydratation, `noindex,nofollow`, ainsi que les directives CSP
+`connect-src 'none'` et `form-action 'none'`.
+
+Le visiteur peut préparer, modifier, copier et télécharger son texte.
+Les champs restent dans l’état du composant, sans sauvegarde serveur ni
+stockage persistant. Les idées d’emplacement restent séparées entre
+« À emporter » et « Avec restaurant ». Le lieu est facultatif. La fermeture
+ou le rechargement de l’onglet perd la saisie non copiée ou téléchargée.
+
+Les messages avant la saisie, dans la FAQ et après la copie décrivent cette
+préparation personnelle. Aucun dossier n’est transmis à Pizza Zio.
+
+## Vérification de l’intégration — 15 décembre 2026
+
+- Relecture indépendante : égalité des 67 chaînes, rendu correct des neuf
+  chaînes avec emphase ou saut de ligne, six réponses de FAQ et états
+  fermé / ouvert cohérents. Aucun défaut bloquant relevé.
+- `npm run lint`, `npm run build` et export statique : réussis.
+- `npm run test:ui` : 16 tests réussis, avec les scénarios fonctionnels
+  préexistants et cinq attentes de libellés adaptées à la V4.
+- Navigateur : rendu de bureau sans débordement horizontal ; deux cadres
+  de 390 et 320 pixels (largeurs utiles 375 et 305 pixels), sans débordement
+  horizontal ni titre dépassant le cadre. Ce contrôle ne remplace pas un
+  essai sur appareil physique.
+- Vidéo chargée et commande pause vérifiée ; changement vers le format
+  restaurant et contenu correspondant observés. Champs obligatoires,
+  génération, modification et retour aux réponses vérifiés.
+- Téléchargement du texte modifié observé dans le navigateur. Le bouton
+  de copie affiche sa confirmation ; la lecture du presse-papiers virtuel
+  de l’outil reste vide et empêche de vérifier le collage de bout en bout.
+  Cette limite du contrôle navigateur n’est pas présentée comme une copie
+  effectivement constatée dans une application tierce.
+
+Les pages légales et les médias de l’aperçu existant sont conservés.
+Cette livraison ne mesure aucun taux de conversion et n’ouvre pas la collecte.
