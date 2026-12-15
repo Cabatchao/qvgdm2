@@ -7,3 +7,11 @@
 @media(max-width:520px){.zio .section h2{font-size:49px}.zio .format-scene{display:flex}.zio .zio-project h2{font-size:53px}.zio .footer-line{display:block}.zio .footer-line>*{margin-top:14px}.zio .footer-line nav{display:flex}.zio .prepared-actions{align-items:stretch;flex-direction:column}.zio .prepared-actions .text-link{align-self:flex-start}.zio dialog{padding:35px 22px}.zio .franchise-numbers>div{grid-template-columns:1fr}.zio .franchise-numbers dd{font-size:48px}.zio .franchise-numbers dt{padding-top:0}.zio .franchise-numbers dd span{margin-top:8px}.zio .franchise-numbers dd .franchise-budget-note{margin-top:12px}.zio .format-copy h3{font-size:53px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.zio *,.zio *:before,.zio *:after{animation:none!important;transition:none!important}}
 @media(max-width:760px){.zio .nav .desktop-contact{display:none}}
+
+/* Small copy on the formats section's pale olive background. */
+.zio .formats-heading>.eyebrow,
+.zio .formats-heading>p:last-child,
+.zio .format-controls button span,
+.zio .format-copy>div>p{color:#535d46}
+.zio .format-question>p{color:var(--ink)}
+

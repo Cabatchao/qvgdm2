@@ -1,5 +1,5 @@
 import React from 'react';
-import { renderToString } from 'react-dom/server';
+import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { build } from 'esbuild';
 import { mkdir, readFile, readdir, writeFile, cp } from 'node:fs/promises';
 import path from 'node:path';
@@ -7,6 +7,7 @@ import postcss from 'postcss';
 import tailwindcss from 'tailwindcss';
 import autoprefixer from 'autoprefixer';
 import ZioHome from '../components/zio/ZioHome';
+import { zioCopy } from '../data/zioCopy';
 
 // Interactive consultation export, permanently closed to application submissions.
 // No server config, lead handler or live applicant data enters this export.
@@ -26,8 +27,9 @@ await build({
   define: { 'process.env.NODE_ENV': '"production"' }, tsconfig: 'tsconfig.json',
 });
 const html = renderToString(<ZioHome available={false} />);
+const metadata = renderToStaticMarkup(<><title>{zioCopy.title}</title><meta name="description" content={zioCopy.description} /></>);
 const policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'";
-await writeFile(path.join(output, 'index.html'), `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8f5ed"><meta http-equiv="Content-Security-Policy" content="${policy}"><title>Pizza Zio — La suite s’écrit avec vous</title><link rel="stylesheet" href="/assets/zio.css"><script src="/assets/zio.js" defer></script></head><body><div id="zio-root">${html}</div></body></html>`);
+await writeFile(path.join(output, 'index.html'), `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8f5ed"><meta http-equiv="Content-Security-Policy" content="${policy}">${metadata}<link rel="stylesheet" href="/assets/zio.css"><script src="/assets/zio.js" defer></script></head><body><div id="zio-root">${html}</div></body></html>`);
 await cp('public/zio', path.join(output, 'zio'), { recursive: true });
 await cp('public/images/zio-network-map.svg', path.join(output, 'zio-network-map.svg'));
 await mkdir(path.join(output, 'images'));
@@ -37,3 +39,4 @@ console.log(JSON.stringify({ output, intake: false, interactive: true, source: '
 
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
+

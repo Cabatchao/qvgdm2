@@ -24,7 +24,7 @@ after(() => dom.window.close());
 
 function render() {
   const result = testing.render(React.createElement(ZioHome));
-  testing.fireEvent.click(result.getByRole('button', { name: 'Écrivons la suite' }));
+  testing.fireEvent.click(result.getAllByRole('button', { name: 'Préparer mon projet' })[0]);
   return result;
 }
 function change(container: HTMLElement, id: string, value: string) {
@@ -37,12 +37,12 @@ test('préparation fermée : espaces refusés, texte local modifiable, aucun app
   const fetchMock = mock.method(globalThis, 'fetch', async () => { throw new Error('Aucun réseau autorisé'); });
   const { container } = render();
   change(container, 'prepare-city', '  '); change(container, 'prepare-idea', 'Mon projet fictif.'); submit(container);
-  assert.match(container.querySelector('[role="alert"]')!.textContent!, /ville envisagée/);
+  assert.match(container.querySelector('[role="alert"]')!.textContent!, /ville ou le secteur que vous envisagez/);
   assert.equal((container.querySelector('.prepared') as HTMLElement).hidden, true);
   change(container, 'prepare-city', ' Lille & alentours '); submit(container);
   const output = container.querySelector('#candidate-text') as HTMLTextAreaElement;
-  assert.match(output.value, /Ville envisagée : Lille & alentours/);
-  assert.match(output.value, /Calendrier : À définir/);
+  assert.match(output.value, /Ville ou secteur : Lille & alentours/);
+  assert.match(output.value, /Calendrier envisagé : À définir/);
   change(container, 'candidate-text', '<script>exemple littéral</script>');
   assert.equal(output.value, '<script>exemple littéral</script>');
   assert.equal(container.querySelector('script'), null);
@@ -59,7 +59,7 @@ test('les deux formats conservent leurs détails propres sans mélanger comptoir
   change(container, 'prepare-place', 'Salle et terrasse.'); submit(container);
   const output = () => (container.querySelector('#candidate-text') as HTMLTextAreaElement).value;
   assert.match(output(), /Avec restaurant/); assert.match(output(), /Salle et terrasse/); assert.doesNotMatch(output(), /Accès comptoir/);
-  testing.fireEvent.click(testing.screen.getByRole('button', { name: 'Modifier les réponses' }));
+  testing.fireEvent.click(testing.screen.getByRole('button', { name: 'Revenir à mes réponses' }));
   change(container, 'prepare-format', 'emporter'); submit(container);
   assert.match(output(), /À emporter/); assert.match(output(), /Accès comptoir/); assert.doesNotMatch(output(), /Salle et terrasse/);
   const active = container.querySelector('[aria-pressed="true"]'); assert.match(active!.textContent!, /À emporter/);
@@ -72,3 +72,4 @@ test('mouvement réduit : aucun chargement automatique du film, lecture sur acti
   testing.fireEvent.click(testing.screen.getByRole('button', { name: 'Lire la vidéo d’ambiance' }));
   assert.equal(video.getAttribute('src'), '/zio/zio-ambiance.mp4'); assert.equal(play.mock.callCount(), 1);
 });
+

@@ -1,6 +1,30 @@
 import { franchiseData } from '@/data/franchiseData';
+import type { ZioCopy } from '@/data/zioCopy';
+import CopyMarkup from './zio/CopyMarkup';
 
-export default function FAQ({ available = false }: { available?: boolean }) {
+export default function FAQ({ available = false, copy }: { available?: boolean; copy?: ZioCopy['faq'] }) {
+  if (!available && copy) {
+    return (
+      <section id="questions" className="section faq-section" aria-labelledby="faq-title">
+        <div className="faq-grid">
+          <div className="section-heading" data-reveal="true">
+            <p className="eyebrow">{copy.eyebrow}</p>
+            <h2 id="faq-title"><CopyMarkup html={copy.titleHtml} /></h2>
+            <p>{copy.intro}</p>
+          </div>
+          <div className="faq-list">
+            {copy.items.map(item => (
+              <details key={item.q}>
+                <summary>{item.q}<span aria-hidden="true">+</span></summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id="questions"
@@ -96,3 +120,4 @@ export default function FAQ({ available = false }: { available?: boolean }) {
     </section>
   );
 }
+
