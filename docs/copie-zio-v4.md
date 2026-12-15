@@ -102,3 +102,11 @@ le navigateur, avec les huit nouveaux noms de lien de la carte. Les
 12 scénarios E2E sont conservés et s’exécutent sur deux profils ; le test
 vidéo porte désormais sur le film réellement utilisé et n’est plus ignoré.
 Le lint et les types ont été revalidés après adaptation des scénarios.
+
+Le passage E2E suivant a validé 23 contrôles sur 24. Le contrôle de nom
+accessible de la carte restait en défaut sur ordinateur : les deux textes
+SVG étaient concaténés sans espace dans le DOM (par exemple `1Marcq…`).
+Un espace explicite sépare désormais le numéro et la ville dans le DOM,
+sans modifier leurs coordonnées visuelles. Leur séquence correspond ainsi
+au début du nom accessible. Le contrôle axe reste inchangé pour vérifier
+cette dernière correction.

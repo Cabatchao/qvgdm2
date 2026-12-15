@@ -40,7 +40,7 @@ export default function Network({ copy }: { copy?: ZioCopy['network'] }) {
                   className="network-pin">
                   <circle cx={x} cy={y} r="28" className="pin-hit" />
                   <circle cx={x} cy={y} r="20" className="pin-dot" />
-                  <text x={x} y={y} dy=".35em" textAnchor="middle" className="pin-number">{index + 1}</text>
+                  <text x={x} y={y} dy=".35em" textAnchor="middle" className="pin-number">{index + 1}</text>{' '}
                   <text x={x + labelX} y={y + labelY} textAnchor={anchor} className="pin-label" aria-hidden="true">{mapCity}</text>
                 </a>
               );
