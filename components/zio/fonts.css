@@ -1,0 +1,22 @@
+@font-face{font-family:Manrope;src:url('/zio/manrope.ttf') format('truetype');font-style:normal;font-weight:200 800;font-display:swap}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/zio/cormorant-0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/zio/cormorant-1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/zio/cormorant-2.ttf) format('truetype');
+}
