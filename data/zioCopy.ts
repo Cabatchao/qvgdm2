@@ -1,5 +1,6 @@
 // Approved Pizza Zio V4 copy, 14 December 2026.
-// Exact `zio` block from copywriting-v4.json; see docs/copie-zio-v4.md.
+// `zio` block from copywriting-v4.json, with TTC confirmed by Maxence on 16 December 2026.
+// See docs/copie-zio-v4.md.
 // Commercial source data remains in franchiseData.ts.
 export const zioCopy = {
   "title": "Ouvrir un Pizza Zio dans le Nord | Votre projet de franchise",
@@ -46,7 +47,7 @@ export const zioCopy = {
   "terms": {
     "eyebrow": "Les conditions et les appuis du réseau",
     "titleHtml": "Avant d’aller plus loin,<br>les repères à connaître.",
-    "tax": "HT ou TTC à confirmer",
+    "tax": "TTC",
     "feeNote": "Le droit d’entrée est distinct de l’investissement total.",
     "benefitHeading": "Les appuis de Zio pour démarrer",
     "benefits": [
@@ -63,7 +64,7 @@ export const zioCopy = {
         "body": "Des fournisseurs centralisés, avec des prix négociés."
       }
     ],
-    "note": "L’investissement total et l’apport personnel restent à préciser avec l’équipe Pizza Zio selon votre format et votre local. La qualification HT ou TTC du droit d’entrée doit également être confirmée."
+    "note": "L’investissement total et l’apport personnel restent à préciser avec l’équipe Pizza Zio selon votre format et votre local."
   },
   "network": {
     "eyebrow": "Le réseau dans le Nord",

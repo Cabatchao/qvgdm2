@@ -4,8 +4,9 @@
 
 La rédaction V4 du 14 décembre 2026 provient du bloc `zio` de
 `copywriting-v4.json`, retenu dans la proposition privée AWP / Pizza Zio.
-`data/zioCopy.ts` conserve ce bloc à l’identique, avec des types TypeScript
-inférés et des valeurs en lecture seule. Les microtextes complémentaires
+`data/zioCopy.ts` reprend ce bloc, avec la confirmation TTC de Maxence du
+16 décembre 2026 décrite ci-dessous, des types TypeScript inférés et des
+valeurs en lecture seule. Les microtextes complémentaires
 (navigation, légendes, champs, brouillon et actions) proviennent des modules
 approuvés du dossier `source/zio-copywriting` de cette même proposition.
 
@@ -20,17 +21,15 @@ aux composants depuis le parcours fermé de `ZioHome`. La FAQ de collecte
 ouverte et les données commerciales de `data/franchiseData.ts` restent
 inchangées. Aucun réglage d’ouverture ou d’indexation n’est modifié ici.
 
-## Point fiscal conservé comme incertain
+## Droit d’entrée confirmé — 16 décembre 2026
 
-Le montant du droit d’entrée reste **30 000 €**. Le fichier
-`data/franchiseData.ts` porte `entryFeeTax: 'TTC'`, avec une note de validation
-du 7 novembre 2026. La [page officielle de franchise Pizza Zio](https://pizza-zio.fr/devenir-franchise/)
-indique **HT** pour le droit d’entrée. Ces deux sources se contredisent.
-
-La copie V4 approuvée affiche donc **« HT ou TTC à confirmer »** à côté du
-montant dans l’aperçu fermé, et rappelle ce point sous les conditions. La
-donnée brute n’est ni remplacée ni recalculée. La qualification fiscale reste
-à confirmer par l’équipe Pizza Zio ; cette intégration ne tranche pas.
+Maxence a confirmé dans cette conversation : **« 30 000 ttc »**.
+Le droit d’entrée affiché est donc **30 000 € TTC**. Cette confirmation
+remplace le statut provisoire « HT ou TTC à confirmer » de la V4 et
+supprime la phrase de réserve fiscale sous les conditions.
+`data/franchiseData.ts` portait déjà `entryFeeTax: 'TTC'` : le montant et
+cette donnée restent inchangés. La mention HT précédemment constatée sur
+la page officielle ne prévaut pas sur cette décision explicite du projet.
 
 La redevance de **5 % du chiffre d’affaires mensuel HT** et la durée de
 contrat de **10 ans** proviennent toujours de `data/franchiseData.ts`.
